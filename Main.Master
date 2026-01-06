@@ -1,0 +1,2972 @@
+﻿<%@ Master Language="VB" AutoEventWireup="false" CodeBehind="Main.master.vb" Inherits="WMS.Main" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>WMS | Innospire</title>
+    <meta name="viewport" content="width=devicWe-width, initial-scale=1.0" />
+    <link href="UIThemeEngine/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="UIThemeEngine/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="UIThemeEngine/Icons/glyphicons/css/glyphicons.css" rel="stylesheet" />
+    <link href="UIThemeEngine/Icons/glyphicons_halflings/css/halflings.css" rel="stylesheet" />
+    <script src="UIThemeEngine/JS/jquery/lib/jquery-lib.js"></script>
+    <script src="UIThemeEngine/JS/jquery/lib/ajax-jq.js"></script>
+    <link href="UIThemeEngine/CSS/fontawesome.css" rel="stylesheet" />
+    <script src="UIThemeEngine/JS/Init.js"></script>
+    <script src="UIThemeEngine/OtherLib/Select2/select2.full.min.js"></script>
+    <link href="UIThemeEngine/OtherLib/Select2/select2.min.css" rel="stylesheet" />
+    <link href="UIThemeEngine/CSS/daterangepicker.css" rel="stylesheet" />
+    <script src="UIThemeEngine/JS/daterangepicker.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet" />
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="UIThemeEngine/JS/moment.js"></script>
+
+    <link href="UIThemeEngine/OtherLib/Fselect/fSelect.css" rel="stylesheet" />
+    <script src="UIThemeEngine/OtherLib/Fselect/fSelect.js"></script>
+
+    <link href="UIThemeEngine/CSS/WMS.CSS" rel="stylesheet" />
+    <link href="UIThemeEngine/CSS/Dropdown.css" rel="stylesheet" />
+    <link href="UIThemeEngine/CSS/textbox.css" rel="stylesheet" />
+    <link href="UIThemeEngine/CSS/Textarea.css" rel="stylesheet" />
+    <link href="UIThemeEngine/CSS/ArcDropdown.css" rel="stylesheet" />
+    <link href="UIThemeEngine/CSS/SelectDropdown.css" rel="stylesheet" />
+    <link href="UIThemeEngine/CSS/tabs.css" rel="stylesheet" />
+    <link href="UIThemeEngine/CSS/Tab.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!--	<div class="isc-fullscreen-layout">
+			<div class="isc-primary-header">
+				<div class="isc-primary-header-container">
+					<div class="isc-row">
+						<div class=" isc-split-row">
+							<div class="isc-left">
+								<div class="isc-header-space">
+									<div class="isc-logo"> </div>
+								</div>
+							</div>
+							<div class="isc-header-right-action isc-header-space">
+								<div class="cell-right">
+									<div class="input-icon left isc-hdr-search-container"> <i class="icon-search"></i>
+										<input class="m-wrap " type="text" placeholder="Search"> </div> <a class="isc-hme-hdr-question" title="Add"><i class="fa fa-plus-square"></i>
+                        </a> <a class="isc-hme-hdr-question" title="Help "><i class="fa fa-question "></i>
+                        </a> <a class="isc-hme-hdr-question" title="Setting " data-toggle="dropdown" data-close-others="true"><i class="fa fa-cog "></i>
+                        </a> <a class="isc-hme-hdr-question" title="Notification " data-toggle="dropdown" data-close-others="true"><i class="fa fa-bell dropdown-toggle"></i>
+                        </a> </div>
+								<ul class="isc-header-icons">
+									<li>
+										<div class="isc-list-header-icons"> <span class="isc-avatar isc-avatar-circle isc-avatar-size">
+<img alt="Person name" src="UIThemeEngine/Images/avatar2.jpg" title="User avatar">
+</span> </div>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div> -->
+        <!----sec header-->
+        <!-----Header--->
+        <!---Header--->
+        <div class="isc-secondary-header">
+            <div class="isc-context-bar__primary">
+                <div class="isc-context-bar__item isc-context-bar__dropdown-trigger isc-dropdown-trigger isc-dropdown-trigger_click isc-no-hover">
+                    <div class="isc-app-name">
+                        <h3>WMS</h3>
+                        <div class="expand-collapse">
+                            <div id="toggleIcon" style="cursor: pointer;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path id="arrowPath"
+                                        d="M10 7L15 12L10 17"
+                                        stroke="#fff" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <%--  <nav class="isc-sm-hidden" style="margin-left: 10px !important">
+                <ul class="isc-navigation">
+                    <li>
+                        <label for="drop-1" class="toggle"></label>
+                        <a ><i class="icon-home" style="line-height: 13px;"></i>Home Page <i class="fa fa-angle-down"></i>
+                        </a>
+                        <input type="checkbox" id="drop-1">
+                        <ul class="isc-nav-droplist">
+                            <li><a href="RealTimeDashboard.aspx">Real Time Dashboard
+                            </a></li>
+                            <li><a href="ManageWidget.aspx">Manage Widgets
+                            </a></li>
+                            <li><a href="ManageHome.aspx" >Manage Home
+                            </a></li>
+                        </ul>
+                    </li>
+                    <li>
+                         <label for="drop-1" class="toggle"></label>
+                        <a href="#"><i class="fa fa-shopping-cart"></i>Order <i class="fa fa-angle-down"></i></a>
+                        <input type="checkbox" id="drop-1">
+                        <ul class="isc-nav-droplist">
+                            <li><a href="QuotesList.aspx">Quotes
+                            </a>
+                            </li>
+                            <li><a href="OrderOnboarding.aspx">Presale Orders <i class="fa fa-star-o isc-color-p4"></i></a>
+                            </li>
+                            <li><a  href="Deliveryorderlist.aspx">Delivery Order <i class="fa fa-star-o isc-color-p4"></i></a></li>
+                            <li><a href="InvoiceList.aspx">Invoice <i class="fa fa-star-o isc-color-p4"></i></a></li>
+                            <li>
+                                <a href="SalesReturn1.aspx">Sales Return
+                                </a>
+                            </li>      <li>
+                                <a href="CreditMemo.aspx">Credit Memo
+                                </a>
+                            </li>
+                            <li><a href="ViewPayments.aspx">Payments <i class="fa fa-star-o isc-color-p4"></i></a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <label for="drop-1" class="toggle"></label>
+                        <a href="Template.aspx"><i class="fa fa-home"></i>Warehouse
+                            <i class="fa fa-angle-down"></i>
+                        </a>
+                        <input type="checkbox" id="drop-1">
+                        <ul class="isc-nav-droplist">
+                            <li>
+                                <a href="Warehouse.aspx">Warehouse
+                                </a>
+                            </li>
+                            <li><a  href="InventoryAdjustment-newpage.aspx">Inventory Adjustment</a> </li>
+                            <li>
+                                <a  href="InventoryTransfer-new.aspx">Inventory Transfer</a>
+                            </li>
+                            <li><a href="PurchaseOrder1.aspx">Purchase Order</a></li>
+                            <li>
+                                <a href="GRN.aspx">GRN <i class="fa fa-star-o isc-color-p4"></i></a>
+                            </li>
+                            <li>
+                                <a>Planner <i class="fa fa-star-o isc-color-p4"></i><i class="fa fa-angle-right"></i></a>
+                                <ul class="isc-submenu2">
+                                    <li><a href="DeliveryPlanner.aspx">Delivery Planner</a></li>
+                                    <li><a href="Pickplanner.aspx">Pick Planner</a></li>
+                                    <li><a href="Packplanner.aspx">Pack Planner</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="dopicklist.aspx">Do Pick <i class="fa fa-star-o isc-color-p4"></i></a></li>
+                            <li><a href="Dopacklist.aspx">Do Pack <i class="fa fa-star-o isc-color-p4"></i></a></li>
+                            <li>
+                                <a
+                                    href="Shiplist-new.aspx">Truck Onload <i class="fa fa-star-o isc-color-p4"></i></a></li>
+                            <li>
+                                <a
+                                    href="Truckoffload.aspx">Truck Offload <i class="fa fa-star-o isc-color-p4"></i></a></li>
+                            <li>
+                                <a
+                                    href="SimpleRoutelist.aspx">Simple Route <i class="fa fa-star-o isc-color-p4"></i></a></li>
+                        </ul>
+                    </li>
+                    </li>
+                </ul>
+            </nav>--%>
+            <div class="visible-sm visible-lg">
+                <nav class="navbar-default">
+                    <div class="navbar-header">
+                        <button type="button" class="navbar-toggle home-toggle isc-click-drop-down" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                            <span class="sr-only">Toggle navigation</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                    </div>
+                    <div class="collapse navbar-collapse mobi-nav" id="bs-example-navbar-collapse-1">
+                        <ul class="nav navbar-nav navbar-right mobile-submenu">
+                            <li menu-parent="100"><a href="Home.aspx">Real Time Dashboard
+                            </a>
+                            </li>
+                            <li menu-parent="101" class="isc-click-drop-1"><a>Order
+                                 <i class="fa fa-angle-down cell-right"></i>
+                            </a>
+                                <ul class="navbar-nav1 isc-show-drop-1">
+                                    <li><a href="OrderOnboarding.aspx">Order Onboarding
+                                    </a></li>
+                                </ul>
+                            </li>
+                            <li menu-parent="102"><a href="StartOfDay.aspx">Start Of Day</a>
+                            </li>
+                            <li menu-parent="103"><a href="MyRoutes.aspx">Routes</a>
+                            </li>
+                            <li menu-parent="104"><a href="NewOrder.aspx">Presale Orders</a>
+                            </li>
+                            <li menu-parent="105"><a href="Login.aspx">Logout</a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div class="isc-sm-res">
+                <div class="isc-header-right-action isc-header-space">
+                    <div class="cell-right">
+                        <div class="input-icon left isc-hdr-search-container isc-var-s3">
+
+                            <img class="icon-search" src="UIThemeEngine/images/wms-search-icon.svg" />
+                            <input class="m-wrap " autocomplete="off" id="SearchString" type="text" placeholder=" Search  here">
+                        </div>
+
+                        <div class="nav-btn-grp">
+                            <button type="button" class="default-btn arc-tooltip-btn btn btn-primary">
+                                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M256 176a80 80 0 1 0 80 80 80.24 80.24 0 0 0-80-80zm172.72 80a165.53 165.53 0 0 1-1.64 22.34l48.69 38.12a11.59 11.59 0 0 1 2.63 14.78l-46.06 79.52a11.64 11.64 0 0 1-14.14 4.93l-57.25-23a176.56 176.56 0 0 1-38.82 22.67l-8.56 60.78a11.93 11.93 0 0 1-11.51 9.86h-92.12a12 12 0 0 1-11.51-9.53l-8.56-60.78A169.3 169.3 0 0 1 151.05 393L93.8 416a11.64 11.64 0 0 1-14.14-4.92L33.6 331.57a11.59 11.59 0 0 1 2.63-14.78l48.69-38.12A174.58 174.58 0 0 1 83.28 256a165.53 165.53 0 0 1 1.64-22.34l-48.69-38.12a11.59 11.59 0 0 1-2.63-14.78l46.06-79.52a11.64 11.64 0 0 1 14.14-4.93l57.25 23a176.56 176.56 0 0 1 38.82-22.67l8.56-60.78A11.93 11.93 0 0 1 209.94 26h92.12a12 12 0 0 1 11.51 9.53l8.56 60.78A169.3 169.3 0 0 1 361 119l57.2-23a11.64 11.64 0 0 1 14.14 4.92l46.06 79.52a11.59 11.59 0 0 1-2.63 14.78l-48.69 38.12a174.58 174.58 0 0 1 1.64 22.66z"></path></svg></button>
+                            <button type="button" class="default-btn arc-tooltip-btn btn btn-primary">
+                                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M440.08 341.31c-1.66-2-3.29-4-4.89-5.93-22-26.61-35.31-42.67-35.31-118 0-39-9.33-71-27.72-95-13.56-17.73-31.89-31.18-56.05-41.12a3 3 0 0 1-.82-.67C306.6 51.49 282.82 32 256 32s-50.59 19.49-59.28 48.56a3.13 3.13 0 0 1-.81.65c-56.38 23.21-83.78 67.74-83.78 136.14 0 75.36-13.29 91.42-35.31 118-1.6 1.93-3.23 3.89-4.89 5.93a35.16 35.16 0 0 0-4.65 37.62c6.17 13 19.32 21.07 34.33 21.07H410.5c14.94 0 28-8.06 34.19-21a35.17 35.17 0 0 0-4.61-37.66zM256 480a80.06 80.06 0 0 0 70.44-42.13 4 4 0 0 0-3.54-5.87H189.12a4 4 0 0 0-3.55 5.87A80.06 80.06 0 0 0 256 480z"></path></svg><span>5</span></button>
+                            <button type="button" class="profile-btn arc-tooltip-btn btn btn-primary">AV</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class=" isc-mar-top-40">
+
+            <aside class="sidebar">
+
+                <div class="warehouse-name isc-dflex-class">DC Main Warehouse <span><i class="fa fa-angle-right"></i></span></div>
+                <ul class="menu">
+                    <li title="Dashboard" class="menu-item">
+                        <span class="menu-link">
+                            <span class="icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24">
+                                    <path fill="currentColor" d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                                </svg>
+                            </span>
+                            <span class="menu-link-name">Dashboard</span>
+                        </span>
+                    </li>
+                    <li title="Warehouse" class="menu-item">
+                        <span class="menu-link toggle">
+                            <span class="icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24">
+                                    <path fill="currentColor" d="M12 3L2 9v12h7v-8h6v8h7V9z" />
+                                </svg>
+                            </span>
+                            <span class="menu-link-name">Warehouse</span>
+                            <span class="arrow"><i class="fa fa-angle-up"></i></span>
+                        </span>
+
+                        <ul class="submenu isc-menu-border-left-border">
+                            <li class="menu-item has-children open">
+
+                                <ul class="submenu">
+                                    <li><a href="Warehouse360.aspx"><span class="menu-link"><span class="menu-link-name">Warehouse 360</span></span></a></li>
+                                    <li><a href="Warehouse.aspx"><span class="menu-link"><span class="menu-link-name">Multi warehouse one</span></span></a></li>
+                                    <li><a href="WarehouseTwo.aspx"><span class="menu-link"><span class="menu-link-name">Multi warehouse two</span></span></a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li title="Masters" class="menu-item has-children">
+                        <span class="menu-link toggle">
+                            <span class="icon">
+                                <i class="fa fa-cogs" aria-hidden="true"></i>
+                            </span>
+                            <span class="menu-link-name">Masters</span>
+                            <span class="arrow"><i class="fa fa-angle-up"></i></span>
+                        </span>
+
+                        <ul class="submenu isc-menu-border-left-border">
+                            <li class="menu-item has-children">
+                                <span class="menu-link toggle"><span class="arrow"><i class="fa fa-angle-up"></i></span><span class="menu-link-name">Location & Storage </span>
+                                </span>
+
+                                <ul class="submenu Build-warehouse-menu">
+                                    <li><a href="ZoneList.aspx"><span class="menu-link"><span class="menu-link-name">Zone</span></span></a></li>
+                                    <li><a href="Aisle.aspx"><span class="menu-link"><span class="menu-link-name">Aisle</span></span></a></li>
+                                    <li><a href="Rack.aspx"><span class="menu-link"><span class="menu-link-name">Rack</span></span></a></li>
+                                    <li><a href="Bay.aspx"><span class="menu-link"><span class="menu-link-name">Bay</span></span></a></li>
+                                    <li><a href="Shelf.aspx"><span class="menu-link"><span class="menu-link-name">Shelf</span></span></a></li>
+                                    <li><span class="menu-link"><span class="menu-link-name">Bin/Pallet</span></span></li>
+                                </ul>
+
+                                <ul id="main-content" class="submenu Manage-Warehouse-Hierarchy-menu">
+                                    <li class="menu-item has-children">
+                                        <span class="menu-link toggle active"><span class="arrow"><i class="fa fa-angle-up"></i></span><span class="menu-link-name">Zone </span>
+                                        </span>
+                                        <ul class="isc-zoneabc-submenu submenu">
+                                            <li class="menu-item has-children">
+                                                <a href="ZoneA.aspx" class="zone-link">
+                                                    <span class="menu-link">
+                                                        <span class="menu-link-name">Zone A</span>
+                                                    </span>
+                                                </a>
+
+                                                <ul class="isc-Aisle-submenu submenu">
+                                                    <li>
+                                                        <a href="Aisle1.aspx" class="zone-link">
+                                                            <span class="menu-link">
+                                                                <span class="menu-link-name">Aisle 1</span>
+                                                            </span>
+                                                        </a>
+                                                    </li>
+                                                    <li><a><span class="menu-link"><span class="menu-link-name">Aisle 2</span></span></a></li>
+                                                </ul>
+                                            </li>
+                                            <li><a><span class="menu-link"><span class="menu-link-name">Zone B</span></span></a></li>
+                                            <li><a><span class="menu-link"><span class="menu-link-name">Zone C</span></span></a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+
+                                <ul class="submenu warehouse-hierarchy-menu">
+                                    <li class="menu-item warehouse-hierarchy modal-toggle3 build-hierarchy">Build Warehouse Hierarchy                                  
+                                    </li>
+                                    <li class="menu-item warehouse-hierarchy modal-toggle3 manage-hierarchy isc-default-hide">[Manage Warehouse Hierarchy]                    
+                                    </li>
+                                </ul>
+
+
+                            </li>
+
+                            <li class="menu-item has-children ">
+                                <span class="menu-link toggle"><span class="arrow"><i class="fa fa-angle-up"></i></span><span class="menu-link-name">Product & Inventory</span>
+                                </span>
+                                <ul class="submenu">
+                                    <li><a href="ZoneList.aspx"><span class="menu-link active"><span class="menu-link-name">SKU</span></span></a></li>
+                                    <li><span class="menu-link"><span class="menu-link-name">UOM </span></span></li>
+                                    <li><span class="menu-link"><span class="menu-link-name">Item Category</span></span></li>
+                                    <li><span class="menu-link"><span class="menu-link-name">Lot</span></span></li>
+                                    <li><span class="menu-link"><span class="menu-link-name">Temperature Class</span></span></li>
+                                    <li><span class="menu-link"><span class="menu-link-name">Packaging Material</span></span></li>
+                                    <li><span class="menu-link"><span class="menu-link-name">Inventory Adjustment Reason</span></span></li>
+                                </ul>
+                            </li>
+
+                            <li class="menu-item has-children ">
+                                <span class="menu-link toggle"><span class="arrow"><i class="fa fa-angle-up"></i></span><span class="menu-link-name">Client & Billing</span>
+                                </span>
+                                <ul class="submenu">
+                                    <li><a href="ZoneList.aspx"><span class="menu-link active"><span class="menu-link-name">Client</span></span></a></li>
+                                    <li><span class="menu-link"><span class="menu-link-name">UOM </span></span></li>
+                                    <li><span class="menu-link"><span class="menu-link-name">Billing Rate Card</span></span></li>
+                                    <li><span class="menu-link"><span class="menu-link-name">Contract</span></span></li>
+                                    <li><span class="menu-link"><span class="menu-link-name">Value-Added Services</span></span></li>
+
+                                </ul>
+                            </li>
+
+
+                        </ul>
+
+                    </li>
+
+                </ul>
+
+                <%-- footer--%>
+                <div class="footer">
+                    <div class="toggle-switch">
+                        <div class="toggle-background dark"></div>
+                        <div class="toggle-option active" data-theme="light">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                                <circle cx="12" cy="12" r="5" />
+                                <line x1="12" y1="1" x2="12" y2="3" />
+                                <line x1="12" y1="21" x2="12" y2="23" />
+                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                                <line x1="1" y1="12" x2="3" y2="12" />
+                                <line x1="21" y1="12" x2="23" y2="12" />
+                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                            </svg>
+                        </div>
+                        <div class="toggle-option" data-theme="dark">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+            <!----Popup---->
+
+            <%-- warehouse hierarchy global popup--%>
+            <div class="modal3 fixed-popup-p3  isc-popup isc-build-hierarchy-popup">
+                <div class="modal-overlay modal-toggle3"></div>
+                <div class="modal-wrapper modal-transition width-40">
+                    <div class="modal-header">
+                        <div class="isc-screen-row isc-dflex-class">
+                            <h2 class="modal-heading">Build Warehouse Hierarchy</h2>
+
+                            <img class="modal-toggle3 isc-popup-close-img" src="UIThemeEngine/images/wms-close-icon.svg">
+                        </div>
+                    </div>
+                    <div class="modal-body isc-hor-popup-field">
+                        <div class="modal-content isc-style-1" style="padding: 10px 20px;">
+                            <p class="popup-description">
+                                Define the storage structure your warehouse will follow
+                                      <br>
+                                (<b>Zone → Aisle → Rack → Levels</b>). Enable or disable levels to match
+                                     your warehouse layout, and we'll generate the left-side tree automatically.
+                            </p>
+
+                            <div class="popup-content">
+                                <h4 style="margin-bottom: 15px;">Select levels you want in the warehouse</h4>
+                                <div class="level-row">
+                                    <div class="level-item">
+                                        <p>Label</p>
+                                    </div>
+                                    <div class="level-item">
+                                        <p>Storage Structure</p>
+                                    </div>
+                                </div>
+
+                                <div class="level-row isc-bwh-row">
+                                    <div class="level-num disabled">
+                                        <div>1</div>
+                                    </div>
+                                    <div class="level-item">
+                                        <label class="custom-checkbox">
+                                            <input checked type="checkbox">
+                                            <span class="checkmark"></span>
+                                        </label>
+                                        <label>Zone</label>
+                                        <p>High-level area that divides the warehouse into major sections.</p>
+                                    </div>
+                                </div>
+
+                                <div class="level-row isc-bwh-row">
+                                    <div class="level-num disabled">
+                                        <div>2</div>
+                                    </div>
+                                    <div class="level-item">
+                                        <label class="custom-checkbox">
+                                            <input checked type="checkbox">
+                                            <span class="checkmark"></span>
+                                        </label>
+                                        <label>Aisle</label>
+                                        <p>Walkable path inside a zone where racks are arranged.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Level 3 (EDITABLE) -->
+                                <div class="level-row isc-bwh-row">
+                                    <div class="level-num">
+                                        <div>3</div>
+                                    </div>
+                                    <div class="level-item">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" checked>
+                                            <span class="checkmark"></span>
+                                        </label>
+                                        <label>Rack</label>
+                                        <p>Vertical structure holding bays, shelves, and bins.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Level 4 (EDITABLE) -->
+                                <div class="level-row isc-bwh-row">
+                                    <div class="level-num">
+                                        <div>4</div>
+                                    </div>
+                                    <div class="level-item">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" checked>
+                                            <span class="checkmark"></span>
+                                        </label>
+                                        <label>Bay</label>
+                                        <p>Horizontal segment of a rack.</p>
+                                    </div>
+                                </div>
+
+                                <div class="level-row isc-bwh-row">
+                                    <div class="level-num disabled">
+                                        <div>5</div>
+                                    </div>
+                                    <div class="level-item">
+                                        <label class="custom-checkbox">
+                                            <input type="checkbox" checked>
+                                            <span class="checkmark"></span>
+                                        </label>
+                                        <label>Shelf</label>
+                                        <p>Flat level inside a bay used to store products.</p>
+                                    </div>
+                                </div>
+
+                                <div class="level-row isc-bwh-row">
+                                    <div class="level-num disabled">
+                                        <div>6</div>
+                                    </div>
+                                    <div class="level-item">
+                                        <label class="custom-checkbox">
+                                            <input checked type="checkbox">
+                                            <span class="checkmark"></span>
+                                        </label>
+                                        <label>Bin/Pallet</label>
+                                        <p>Smallest storage location on a shelf for precise item placement.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="isc-screen-row">
+                                <div class="isc-Active-togglesec-text">
+                                    <label>Active</label>
+                                </div>
+                                <label class="switch isc-bwh-toggle">
+                                    <input type="checkbox" id="hierarchyActive">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <div class="isc-modal-footer">
+                            <div class="isc-popup-btn-act">
+                                <a title="Cancel" type="button" class="modal-toggle3 isc-popup-btn-s1 ">Cancel</a>
+                                <a title="Save" type="button" class=" isc-sub-btn-s2 isc-bwh-savebtn">Save</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <%--     script here to start--%>
+
+            <script>
+                $("#toggleIcon").on("click", function () {
+                    $(this).toggleClass("expanded");
+
+                    if ($(this).hasClass("expanded")) {
+                        // Arrow LEFT
+                        $("#arrowPath").attr("d", "M14 7L9 12L14 17");
+                    } else {
+                        // Arrow RIGHT
+                        $("#arrowPath").attr("d", "M10 7L15 12L10 17");
+                    }
+
+                    // Sidebar toggle
+                    $(".sidebar").toggleClass("collapsed");
+                    $(".topbar").toggleClass("mar-left-topbar");
+                });
+
+            </script>
+
+            <%--sidebar menu reload script--%>
+
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+
+                    const currentPath = window.location.pathname.toLowerCase();
+
+                    // ✅ STEP 1: Auto-open menu & submenu based on URL
+                    document.querySelectorAll('.submenu a[href]').forEach(link => {
+                        const linkPath = link.getAttribute('href').toLowerCase();
+
+                        if (currentPath.includes(linkPath)) {
+
+                            // Open all parent menu-items
+                            let parent = link.closest('.menu-item');
+                            while (parent) {
+                                parent.classList.add('open');
+                                parent = parent.parentElement.closest('.menu-item');
+                            }
+
+                            // Optional: mark active link
+                            link.classList.add('active');
+                        }
+                    });
+
+                    // ✅ STEP 2: Toggle only when clicking menu toggle
+                    document.querySelectorAll('.menu-link.toggle').forEach(toggle => {
+                        toggle.addEventListener('click', function (e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+
+                            const menuItem = this.closest('.menu-item');
+                            if (!menuItem) return;
+
+                            const submenu = menuItem.querySelector(':scope > .submenu');
+                            if (!submenu) return;
+
+                            // Toggle ONLY this menu
+                            menuItem.classList.toggle('open');
+                        });
+                    });
+
+                });
+            </script>
+
+
+            <%--modal popup script--%>
+
+            <script>
+                $(document).ready(function () {
+                    $('.modal-toggle').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle2').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal2').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle3').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal3').toggleClass('is-visible');
+                    });
+
+                    $('.modal-toggle4').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal4').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle5').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal5').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle6').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal6').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle7').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal7').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle8').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal8').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle9').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal9').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle10').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal10').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle11').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal11').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle12').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal12').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle13').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal13').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle14').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal14').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle15').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal15').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle16').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal16').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle17').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal17').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle18').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal18').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle19').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal19').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle20').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal20').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle21').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal21').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle22').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal22').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle23').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal23').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle24').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal24').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle25').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal25').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle26').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal26').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle27').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal27').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle28').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal28').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle29').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal29').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle30').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal30').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle31').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal31').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle32').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal32').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle33').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal33').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle34').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal34').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle35').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal35').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle36').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal36').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle37').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal37').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle38').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal38').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle39').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal39').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle40').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal40').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle41').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal41').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle42').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal42').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle43').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal43').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle44').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal44').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle45').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal45').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle46').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal46').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle47').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal47').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle48').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal48').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle49').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal49').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle50').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal50').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle51').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal51').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle52').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal52').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle53').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal53').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle54').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal54').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle55').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal55').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle56').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal56').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle57').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal57').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle58').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal58').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle59').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal59').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle60').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal60').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle61').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal61').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle62').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal62').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle63').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal63').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle64').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal64').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle65').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal65').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle66').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal66').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle67').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal67').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle68').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal68').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle69').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal69').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle70').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal70').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle71').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal71').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle72').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal72').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle73').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal73').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle74').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal74').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle75').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal75').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle76').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal76').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle77').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal77').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle78').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal78').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle79').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal79').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle80').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal80').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle81').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal81').toggleClass('is-visible');
+                    });
+                    $('.modal-toggle82').on('click', function (e) {
+                        e.preventDefault();
+                        $('.modal82').toggleClass('is-visible');
+                    });
+                });
+            </script>
+
+            <%--accordian script--%>
+
+            <script>
+                $(document).ready(function () {
+                    $("#accordian a").click(function () {
+                        var link = $(this);
+                        var closest_ul = link.closest("ul");
+                        var parallel_active_links = closest_ul.find(".active")
+                        var closest_li = link.closest("li");
+                        var link_status = closest_li.hasClass("active");
+                        var count = 0;
+                        closest_ul.find("ul").slideUp(function () {
+                            if (++count == closest_ul.find("ul").length)
+                                parallel_active_links.removeClass("active");
+                        });
+                        if (!link_status) {
+                            closest_li.children("ul").slideDown();
+                            closest_li.addClass("active");
+                        }
+                    });
+                    $('h3 a').on('click', '.InnerBar', function () {
+                        $('h3 a span').removeClass('InnerBarActive');
+                        $(this).addClass('InnerBarActive');
+                    });
+                    // -> Count Menus Topics
+                });
+            </script>
+
+            <%--accordian 1 script--%>
+
+            <script>
+                $(document).ready(function () {
+                    $("#accordian1 a").click(function () {
+                        var link = $(this);
+                        var closest_ul = link.closest("ul");
+                        var parallel_active_links = closest_ul.find(".active")
+                        var closest_li = link.closest("li");
+                        var link_status = closest_li.hasClass("active");
+                        var count = 0;
+                        closest_ul.find("ul").slideUp(function () {
+                            if (++count == closest_ul.find("ul").length)
+                                parallel_active_links.removeClass("active");
+                        });
+                        if (!link_status) {
+                            closest_li.children("ul").slideDown();
+                            closest_li.addClass("active");
+                        }
+                    });
+                    $('h3 a').on('click', '.InnerBar', function () {
+                        $('h3 a span').removeClass('InnerBarActive');
+                        $(this).addClass('InnerBarActive');
+                    });
+                });
+            </script>
+
+            <script>
+                /**Tab */
+                $(document).ready(function () {
+                    $('ul.tabs li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs li').removeClass('current');
+                        $('.tab-content').removeClass('current');
+                        $(this).addClass('current');
+                        $("#" + tab_id).addClass('current');
+                    })
+                    $('ul.tabs1 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs1 li').removeClass('current1');
+                        $('.tab-content1').removeClass('current1');
+                        $(this).addClass('current1');
+                        $("#" + tab_id).addClass('current1');
+                    })
+                    $('ul.tabs2 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs2 li').removeClass('current2');
+                        $('.tab-content2').removeClass('current2');
+                        $(this).addClass('current2');
+                        $("#" + tab_id).addClass('current2');
+                    })
+                    $('ul.tabs3 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs3 li').removeClass('current3');
+                        $('.tab-content3').removeClass('current3');
+                        $(this).addClass('current3');
+                        $("#" + tab_id).addClass('current3');
+                    })
+                    $('ul.tabs4 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs4 li').removeClass('current4');
+                        $('.tab-content4').removeClass('current4');
+                        $(this).addClass('current4');
+                        $("#" + tab_id).addClass('current4');
+                    })
+                    $('ul.tabs5 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs5 li').removeClass('current5');
+                        $('.tab-content5').removeClass('current5');
+                        $(this).addClass('current5');
+                        $("#" + tab_id).addClass('current5');
+                    })
+                    $('ul.tabs6 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs6 li').removeClass('current6');
+                        $('.tab-content6').removeClass('current6');
+                        $(this).addClass('current6');
+                        $("#" + tab_id).addClass('current6');
+                    })
+                    $('ul.tabs7 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs7 li').removeClass('current7');
+                        $('.tab-content7').removeClass('current7');
+                        $(this).addClass('current7');
+                        $("#" + tab_id).addClass('current7');
+                    })
+                    $('ul.tabs8 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs8 li').removeClass('current8');
+                        $('.tab-content8').removeClass('current8');
+                        $(this).addClass('current8');
+                        $("#" + tab_id).addClass('current8');
+                    })
+                    $('ul.tabs9 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs9 li').removeClass('current9');
+                        $('.tab-content9').removeClass('current9');
+                        $(this).addClass('current9');
+                        $("#" + tab_id).addClass('current9');
+                    })
+                    $('ul.tabs10 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs10 li').removeClass('current10');
+                        $('.tab-content10').removeClass('current10');
+                        $(this).addClass('current10');
+                        $("#" + tab_id).addClass('current10');
+                    })
+                    $('ul.tabs11 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs11 li').removeClass('current11');
+                        $('.tab-content11').removeClass('current11');
+                        $(this).addClass('current11');
+                        $("#" + tab_id).addClass('current11');
+                    })
+                    $('ul.tabs12 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs12 li').removeClass('current12');
+                        $('.tab-content12').removeClass('current12');
+                        $(this).addClass('current12');
+                        $("#" + tab_id).addClass('current12');
+                    })
+                    $('ul.tabs13 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs13 li').removeClass('current13');
+                        $('.tab-content13').removeClass('current13');
+                        $(this).addClass('current13');
+                        $("#" + tab_id).addClass('current13');
+                    })
+                    $('ul.tabs14 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs14 li').removeClass('current14');
+                        $('.tab-content14').removeClass('current14');
+                        $(this).addClass('current14');
+                        $("#" + tab_id).addClass('current14');
+                    })
+                    $('ul.tabs15 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs15 li').removeClass('current15');
+                        $('.tab-content15').removeClass('current15');
+                        $(this).addClass('current15');
+                        $("#" + tab_id).addClass('current15');
+                    })
+                    $('ul.tabs16 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs16 li').removeClass('current16');
+                        $('.tab-content16').removeClass('current16');
+                        $(this).addClass('current16');
+                        $("#" + tab_id).addClass('current16');
+                    })
+                    $('ul.tabs17 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs17 li').removeClass('current17');
+                        $('.tab-content17').removeClass('current17');
+                        $(this).addClass('current17');
+                        $("#" + tab_id).addClass('current17');
+                    })
+                    $('ul.tabs18 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs18 li').removeClass('current18');
+                        $('.tab-content18').removeClass('current18');
+                        $(this).addClass('current18');
+                        $("#" + tab_id).addClass('current18');
+                    })
+                    $('ul.tabs19 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs19 li').removeClass('current19');
+                        $('.tab-content19').removeClass('current19');
+                        $(this).addClass('current19');
+                        $("#" + tab_id).addClass('current19');
+                    })
+                    $('ul.tabs20 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs20 li').removeClass('current20');
+                        $('.tab-content20').removeClass('current20');
+                        $(this).addClass('current20');
+                        $("#" + tab_id).addClass('current20');
+                    })
+                    $('ul.tabs21 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs21 li').removeClass('current21');
+                        $('.tab-content21').removeClass('current21');
+                        $(this).addClass('current21');
+                        $("#" + tab_id).addClass('current21');
+                    })
+                    $('ul.tabs22 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs22 li').removeClass('current22');
+                        $('.tab-content22').removeClass('current22');
+                        $(this).addClass('current22');
+                        $("#" + tab_id).addClass('current22');
+                    })
+                    $('ul.tabs23 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs23 li').removeClass('current23');
+                        $('.tab-content23').removeClass('current23');
+                        $(this).addClass('current23');
+                        $("#" + tab_id).addClass('current23');
+                    })
+                    $('ul.tabs24 li').click(function () {
+                        var tab_id = $(this).attr('data-tab');
+                        $('ul.tabs24 li').removeClass('current24');
+                        $('.tab-content24').removeClass('current24');
+                        $(this).addClass('current24');
+                        $("#" + tab_id).addClass('current24');
+                    })
+                })
+                /**slider nav**/
+                $(document).ready(function () {
+                    $(".slide-toggle").click(function () {
+                        $(".box").animate({
+                            width: "toggle"
+                        });
+                        $('.isc-body-slider').toggleClass('clicked');
+                        $('.isc-body-slider.pinned').toggleClass('unpinned');
+                    });
+                });
+                /**Table action edit**/
+                //$(document).ready(function () {
+                //    $('.isc-action-toggle', this).click(function () {
+                //        $(this).parent().toggleClass('isc-table-action-dropdown-show');
+                //    });
+                //});
+                /**Table action edit**/
+                /**Slider Navigation pin**/
+                $(document).ready(function () {
+                    $('.icon-pushpin').click(function () {
+                        $('#accordian').toggleClass('isc-pin-width');
+                        $('#accordian1').toggleClass('isc-pin-width');
+                        $('.Counter01 , .Counter02 , .Counter03 , .Counter04').toggleClass('isc-counter');
+                        $('.isc-body-slider').toggleClass('pinned');
+                        $('#accordian h3 a').toggleClass('isc-disabled-event');
+                        $('#accordian1 h3 a').toggleClass('isc-disabled-event');
+                    })
+                })
+                /**Slider Navigation pin**/
+                /**Table sorting**/
+                $(function () {
+                    $('table').
+                        on('click', 'th', function () {
+                            var index = $(this).index(),
+                                rows = [],
+                                thClass = $(this).hasClass('asc') ? 'desc' : 'asc';
+                            $('.isc-sort th').removeClass('asc desc');
+                            $(this).addClass(thClass);
+                            $('.isc-sort tbody tr').each(function (index, row) {
+                                rows.push($(row).detach());
+                            });
+                            rows.sort(function (a, b) {
+                                var aValue = $(a).find('td').eq(index).text(),
+                                    bValue = $(b).find('td').eq(index).text();
+                                return aValue > bValue ?
+                                    1 :
+                                    aValue < bValue ?
+                                        -1 :
+                                        0;
+                            });
+                            if ($(this).hasClass('desc')) {
+                                rows.reverse();
+                            }
+                            $.each(rows, function (index, row) {
+                                $('.isc-sort tbody').append(row);
+                            });
+                        });
+                });
+                $(document).ready(function () {
+                    $("th:eq(0)").click(function () {
+                        $(".isc-sort th:eq(0) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc ");
+                    });
+                    $("th:eq(1)").click(function () {
+                        $(".isc-sort th:eq(1) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(2)").click(function () {
+                        $(".isc-sort th:eq(2) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(3)").click(function () {
+                        $(".isc-sort th:eq(3) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(4)").click(function () {
+                        $(".isc-sort th:eq(4) i").toggleClass(" fa-sort-numeric-asc fa-sort-numeric-desc");
+                    });
+                    $("th:eq(5)").click(function () {
+                        $(".isc-sort th:eq(5) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(6)").click(function () {
+                        $(".isc-sort th:eq(6) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                })
+                $(function () {
+                    $('table').
+                        on('click', 'th', function () {
+                            var index = $(this).index(),
+                                rows = [],
+                                thClass = $(this).hasClass('asc') ? 'desc' : 'asc';
+                            $('.isc-sort-2 th').removeClass('asc desc');
+                            $(this).addClass(thClass);
+                            $('.isc-sort-2 tbody tr').each(function (index, row) {
+                                rows.push($(row).detach());
+                            });
+                            rows.sort(function (a, b) {
+                                var aValue = $(a).find('td').eq(index).text(),
+                                    bValue = $(b).find('td').eq(index).text();
+                                return aValue > bValue ?
+                                    1 :
+                                    aValue < bValue ?
+                                        -1 :
+                                        0;
+                            });
+                            if ($(this).hasClass('desc')) {
+                                rows.reverse();
+                            }
+                            $.each(rows, function (index, row) {
+                                $('.isc-sort-2 tbody').append(row);
+                            });
+                        });
+                });
+                $(document).ready(function () {
+                    $("th:eq(0)").click(function () {
+                        $(".isc-sort-2 th:eq(0) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc ");
+                    });
+                    $("th:eq(1)").click(function () {
+                        $(".isc-sort-2 th:eq(1) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(2)").click(function () {
+                        $(".isc-sort-2 th:eq(2) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(3)").click(function () {
+                        $(".isc-sort-2 th:eq(3) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(4)").click(function () {
+                        $(".isc-sort-2 th:eq(4) i").toggleClass(" fa-sort-numeric-asc fa-sort-numeric-desc");
+                    });
+                    $("th:eq(5)").click(function () {
+                        $(".isc-sort-2 th:eq(5) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(6)").click(function () {
+                        $(".isc-sort-2 th:eq(6) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                })
+                $(function () {
+                    $('table').
+                        on('click', 'th', function () {
+                            var index = $(this).index(),
+                                rows = [],
+                                thClass = $(this).hasClass('asc') ? 'desc' : 'asc';
+                            $('.isc-sort-3 th').removeClass('asc desc');
+                            $(this).addClass(thClass);
+                            $('.isc-sort-3 tbody tr').each(function (index, row) {
+                                rows.push($(row).detach());
+                            });
+                            rows.sort(function (a, b) {
+                                var aValue = $(a).find('td').eq(index).text(),
+                                    bValue = $(b).find('td').eq(index).text();
+                                return aValue > bValue ?
+                                    1 :
+                                    aValue < bValue ?
+                                        -1 :
+                                        0;
+                            });
+                            if ($(this).hasClass('desc')) {
+                                rows.reverse();
+                            }
+                            $.each(rows, function (index, row) {
+                                $('.isc-sort-3 tbody').append(row);
+                            });
+                        });
+                });
+                $(document).ready(function () {
+                    $("th:eq(0)").click(function () {
+                        $(".isc-sort-3 th:eq(0) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc ");
+                    });
+                    $("th:eq(1)").click(function () {
+                        $(".isc-sort-3 th:eq(1) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(2)").click(function () {
+                        $(".isc-sort-3 th:eq(2) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(3)").click(function () {
+                        $(".isc-sort-3 th:eq(3) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(4)").click(function () {
+                        $(".isc-sort-3 th:eq(4) i").toggleClass(" fa-sort-numeric-asc fa-sort-numeric-desc");
+                    });
+                    $("th:eq(5)").click(function () {
+                        $(".isc-sort-3 th:eq(5) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(6)").click(function () {
+                        $(".isc-sort-3 th:eq(6) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                })
+                $(function () {
+                    $('table').
+                        on('click', 'th', function () {
+                            var index = $(this).index(),
+                                rows = [],
+                                thClass = $(this).hasClass('asc') ? 'desc' : 'asc';
+                            $('.isc-sort-4 th').removeClass('asc desc');
+                            $(this).addClass(thClass);
+                            $('.isc-sort-4 tbody tr').each(function (index, row) {
+                                rows.push($(row).detach());
+                            });
+                            rows.sort(function (a, b) {
+                                var aValue = $(a).find('td').eq(index).text(),
+                                    bValue = $(b).find('td').eq(index).text();
+                                return aValue > bValue ?
+                                    1 :
+                                    aValue < bValue ?
+                                        -1 :
+                                        0;
+                            });
+                            if ($(this).hasClass('desc')) {
+                                rows.reverse();
+                            }
+                            $.each(rows, function (index, row) {
+                                $('.isc-sort-4 tbody').append(row);
+                            });
+                        });
+                });
+                $(document).ready(function () {
+                    $("th:eq(0)").click(function () {
+                        $(".isc-sort-4 th:eq(0) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc ");
+                    });
+                    $("th:eq(1)").click(function () {
+                        $(".isc-sort-4 th:eq(1) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(2)").click(function () {
+                        $(".isc-sort-4 th:eq(2) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(3)").click(function () {
+                        $(".isc-sort-4 th:eq(3) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(4)").click(function () {
+                        $(".isc-sort-4 th:eq(4) i").toggleClass(" fa-sort-numeric-asc fa-sort-numeric-desc");
+                    });
+                    $("th:eq(5)").click(function () {
+                        $(".isc-sort-4 th:eq(5) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(6)").click(function () {
+                        $(".isc-sort-4 th:eq(6) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                })
+                $(function () {
+                    $('table').
+                        on('click', 'th', function () {
+                            var index = $(this).index(),
+                                rows = [],
+                                thClass = $(this).hasClass('asc') ? 'desc' : 'asc';
+                            $('.isc-sort-5 th').removeClass('asc desc');
+                            $(this).addClass(thClass);
+                            $('.isc-sort-5 tbody tr').each(function (index, row) {
+                                rows.push($(row).detach());
+                            });
+                            rows.sort(function (a, b) {
+                                var aValue = $(a).find('td').eq(index).text(),
+                                    bValue = $(b).find('td').eq(index).text();
+                                return aValue > bValue ?
+                                    1 :
+                                    aValue < bValue ?
+                                        -1 :
+                                        0;
+                            });
+                            if ($(this).hasClass('desc')) {
+                                rows.reverse();
+                            }
+                            $.each(rows, function (index, row) {
+                                $('.isc-sort-5 tbody').append(row);
+                            });
+                        });
+                });
+                $(document).ready(function () {
+                    $("th:eq(0)").click(function () {
+                        $(".isc-sort-5 th:eq(0) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc ");
+                    });
+                    $("th:eq(1)").click(function () {
+                        $(".isc-sort-5 th:eq(1) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(2)").click(function () {
+                        $(".isc-sort-5 th:eq(2) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(3)").click(function () {
+                        $(".isc-sort-5 th:eq(3) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(4)").click(function () {
+                        $(".isc-sort-5 th:eq(4) i").toggleClass(" fa-sort-numeric-asc fa-sort-numeric-desc");
+                    });
+                    $("th:eq(5)").click(function () {
+                        $(".isc-sort-5 th:eq(5) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(6)").click(function () {
+                        $(".isc-sort-5 th:eq(6) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                })
+                $(function () {
+                    $('table').
+                        on('click', 'th', function () {
+                            var index = $(this).index(),
+                                rows = [],
+                                thClass = $(this).hasClass('asc') ? 'desc' : 'asc';
+                            $('.isc-sort-6 th').removeClass('asc desc');
+                            $(this).addClass(thClass);
+                            $('.isc-sort-6 tbody tr').each(function (index, row) {
+                                rows.push($(row).detach());
+                            });
+                            rows.sort(function (a, b) {
+                                var aValue = $(a).find('td').eq(index).text(),
+                                    bValue = $(b).find('td').eq(index).text();
+                                return aValue > bValue ?
+                                    1 :
+                                    aValue < bValue ?
+                                        -1 :
+                                        0;
+                            });
+                            if ($(this).hasClass('desc')) {
+                                rows.reverse();
+                            }
+                            $.each(rows, function (index, row) {
+                                $('.isc-sort-6 tbody').append(row);
+                            });
+                        });
+                });
+                $(document).ready(function () {
+                    $("th:eq(0)").click(function () {
+                        $(".isc-sort-6 th:eq(0) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc ");
+                    });
+                    $("th:eq(1)").click(function () {
+                        $(".isc-sort-6 th:eq(1) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(2)").click(function () {
+                        $(".isc-sort-6 th:eq(2) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(3)").click(function () {
+                        $(".isc-sort-6 th:eq(3) i").toggleClass(" fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(4)").click(function () {
+                        $(".isc-sort-6 th:eq(4) i").toggleClass(" fa-sort-numeric-asc fa-sort-numeric-desc");
+                    });
+                    $("th:eq(5)").click(function () {
+                        $(".isc-sort-6 th:eq(5) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                    $("th:eq(6)").click(function () {
+                        $(".isc-sort-6 th:eq(6) i").toggleClass("fa-sort-alpha-asc fa-sort-alpha-desc");
+                    });
+                })
+                /**Table sorting**/
+                /**Entity action dropdown**/
+                $(document).ready(function () {
+                    $('.isc-entity-action').click(function (e) {
+                        e.stopPropagation();
+                        const $dropdown = $('.isc-entity-action-dropdown');
+                        const $icon = $(this).find('i');
+                        $dropdown.toggleClass('isc-entity-action-dropdown-show');
+                        // Toggle icon
+                        if ($dropdown.hasClass('isc-entity-action-dropdown-show')) {
+                            $icon.removeClass('fa-angle-down').addClass('fa-angle-up');
+                        } else {
+                            $icon.removeClass('fa-angle-up').addClass('fa-angle-down');
+                        }
+                    });
+                    $(document).click(function (e) {
+                        const $dropdown = $('.isc-entity-action-dropdown');
+                        const $button = $('.isc-entity-action');
+                        const $icon = $button.find('i');
+                        if (
+                            !$dropdown.is(e.target) && $dropdown.has(e.target).length === 0 &&
+                            !$button.is(e.target) && $button.has(e.target).length === 0
+                        ) {
+                            $dropdown.removeClass('isc-entity-action-dropdown-show');
+                            $icon.removeClass('fa-angle-up').addClass('fa-angle-down'); // Reset icon on outside click
+                        }
+                    });
+                });
+                /**Entity action dropdown**/
+                /**Entity title dropdown**/
+                $(function () {
+                    $(".isc-entity-sec-title").on("click", function (e) {
+                        $('.isc-entity-title-dropdown').toggleClass('isc-entity-title-dropdown-show')
+                        e.stopPropagation()
+                    })
+                    $(document).on("click", function (e) {
+                        if ($(e.target).is(".isc-entity-title-dropdown") === false) {
+                            $(".isc-entity-title-dropdown").removeClass("isc-entity-title-dropdown-show");
+                        }
+                    });
+                })
+                /**Entity title dropdown**/
+                /**Entity view dropdown**/
+                $(document).ready(function () {
+                    const $button = $('.isc-entity-view');
+                    const $dropdown = $('.isc-entity-view-dropdown');
+                    const $icon = $button.find('.fa-angle-down');
+                    $button.on('click', function (e) {
+                        e.stopPropagation();
+                        $dropdown.toggleClass('isc-entity-view-dropdown-show');
+                        // Toggle icon
+                        $icon.toggleClass('fa-angle-down fa-angle-up');
+                    });
+                    $(document).on('mouseup', function (e) {
+                        if (!$dropdown.is(e.target) && $dropdown.has(e.target).length === 0 &&
+                            !$button.is(e.target) && $button.has(e.target).length === 0) {
+                            $dropdown.removeClass('isc-entity-view-dropdown-show');
+                            $icon.removeClass('fa-angle-up').addClass('fa-angle-down'); // Reset icon
+                        }
+                    });
+                });
+                $(document).ready(function () {
+                    $('#filter').click(function () {
+                        $('#filter-content').toggle(10);
+                    });
+                    $('#isc-groupby').click(function () {
+                        $('#groupby-content').toggle(10);
+                    });
+                    $('#close-icon').click(function () {
+                        $('#close-icon').parent('#filter-content').hide();
+                    });
+                    $('#groupby-close-icon').click(function () {
+                        $('#groupby-close-icon').parent('#groupby-content').hide();
+                    });
+                });
+                /** Groupby **/
+            </script>
+
+            <script>
+                $(document).ready(function () {
+                    $('.isc-avatar img').click(function () {
+                        $('.isc-login-dropdown').toggleClass('isc-login-dropdown-show');
+                    })
+                })
+                $(document).mouseup(e => {
+                    const $menu = $('.isc-login-dropdown');
+                    if (!$menu.is(e.target)
+                        && $menu.has(e.target).length === 0) {
+                        $menu.removeClass('isc-login-dropdown-show');
+                    }
+                });
+            </script>
+
+            <%-- fields color change script--%>
+
+            <script>
+                $(".arc-textbox-input").each(function () {
+                    if ($(this).val().trim() !== "") {
+                        $(this).addClass("has-value");
+                    }
+                });
+
+                $(document).on("input change", ".arc-textbox-input", function () {
+                    if ($(this).val().trim() !== "") {
+                        $(this).addClass("has-value");
+                    } else {
+                        $(this).removeClass("has-value");
+                    }
+                });
+
+            </script>
+
+            <%--input field focus like that script--%>
+
+            <script>
+                function updateContainer($container) {
+                    var $input = $container.find('.arc-textbox-input');
+                    var $label = $container.find('label.form-label');
+                    var val = $input.val();
+                    var isFocused = $input.is(':focus');
+                    var hasValue = val !== null && val !== "";
+
+                    // VALUE STATE
+                    if (hasValue || isFocused) {
+                        $label.addClass('arc-float-label');
+                        $container.addClass('has-value');
+                    } else {
+                        $label.removeClass('arc-float-label');
+                        $container.removeClass('has-value');
+                    }
+
+                    // DISABLED STATE
+                    $container.toggleClass('is-disabled', $input.is(':disabled'));
+
+                    // FOCUS STATE
+                    $container.toggleClass('select', isFocused);
+                }
+            </script>
+
+            <script>
+                $(document).ready(function () {
+
+                    function activate($container) {
+                        $container.addClass("select");
+                    }
+
+                    function deactivate($container) {
+                        var $input = $container.find(".arc-textbox-input");
+                        if ($.trim($input.val()) === "") {
+                            $container.removeClass("select");
+                        }
+                    }
+
+                    // CLICK INPUT → ADD CLASS
+                    $(document).on("focus click", ".arc-input-container .arc-textbox-input", function () {
+                        activate($(this).closest(".arc-input-container"));
+                    });
+
+                    // CLICK LABEL → ADD CLASS + FOCUS INPUT
+                    $(document).on("click", ".arc-input-container .form-label", function () {
+                        var $container = $(this).closest(".arc-input-container");
+                        var $input = $container.find(".arc-textbox-input");
+
+                        activate($container);
+                        $input.trigger("focus");
+                    });
+
+                    // CLICK OUTSIDE → REMOVE CLASS IF EMPTY
+                    $(document).on("click", function (e) {
+                        $(".arc-input-container").each(function () {
+                            if (!$(this).has(e.target).length) {
+                                deactivate($(this));
+                            }
+                        });
+                    });
+                });
+
+            </script>
+
+            <script>
+                $(document).ready(function () {
+
+                    // When input loses focus (user clicks outside)
+                    $(document).on("blur", ".arc-textbox-input", function () {
+                        var $container = $(this).closest(".arc-input-container");
+                        var value = $.trim($(this).val());
+
+                        if (value !== "") {
+                            $container.addClass("value-entered"); // add class if value exists
+                        } else {
+                            $container.removeClass("value-entered"); // optional: remove if empty
+                        }
+                    });
+
+                });
+            </script>
+
+
+            <script>
+                $(document).ready(function () {
+                    // Listen to checkbox change instead
+                    $(".isc-acc").on("change", function () {
+                        var label = $(this).next(".isc-s2-tab-label");
+
+                        if ($(this).is(":checked")) {
+                            label.addClass("active");
+                        } else {
+                            label.removeClass("active");
+                        }
+                    });
+
+                    // Initialize on page load
+                    $(".isc-acc:checked").next(".isc-s2-tab-label").addClass("active");
+                });
+            </script>
+
+            <%-- accordion here to start--%>
+
+            <script>
+                $(document).ready(function () {
+                    // Hide all tab contents initially
+                    $('.isc-s2-tab-content').hide();
+
+                    // Remove active class from all labels on page load
+                    $('.isc-s2-tab-label').removeClass('active');
+
+                    // Uncheck all checkboxes on page load
+                    $('.isc-s2-tabs input[type="checkbox"]').prop('checked', false);
+
+                    // Handle checkbox change (for open/close toggle)
+                    $('.isc-s2-tabs input[type="checkbox"]').on('change', function () {
+                        var $label = $(this).siblings('.isc-s2-tab-label');
+                        var $content = $(this).siblings('.isc-s2-tab-content');
+
+                        if ($(this).is(':checked')) {
+                            // Close all other tabs first
+                            $('.isc-s2-tabs input[type="checkbox"]').not(this).prop('checked', false);
+                            $('.isc-s2-tab-label').not($label).removeClass('active');
+                            $('.isc-s2-tab-content').not($content).hide();
+
+                            // Open this tab
+                            $label.addClass('active');
+                            $content.show();
+                        } else {
+                            // Close this tab
+                            $label.removeClass('active');
+                            $content.hide();
+                        }
+                    });
+                });
+
+            </script>
+
+            <%-- toggle function--%>
+
+            <script>
+                $(document).ready(function () {
+                    $(".isc-settings").click(function () {
+                        $(".popover-body").toggleClass("isc-settings-body-show");
+                    });
+                });
+            </script>
+
+            <%--360 accordion script--%>
+
+            <script>
+                $(document).ready(function () {
+                    $('.isc-s2-tab-label').on('click', function (e) {
+
+                        e.preventDefault();
+
+                        var $label = $(this);
+                        var $tabs = $label.closest('.isc-s2-tabs');
+
+                        // Close other contents
+                        $tabs.find('.isc-s2-tab-content').not($label.next()).slideUp(200);
+                        $tabs.find('.isc-s2-tab-label').not($label).removeClass('active');
+
+                        // Toggle current
+                        $label.toggleClass('active');
+                        $label.next('.isc-s2-tab-content').slideToggle(200);
+                    });
+                });
+            </script>
+
+            <%--dark and light mode--%>
+
+            <script>
+                $(document).ready(function () {
+                    $('.toggle-option').on('click', function () {
+                        $('.toggle-option').removeClass('active');
+                        $(this).addClass('active');
+
+                        var theme = $(this).data('theme');
+
+                        if (theme === 'dark') {
+                            $('.toggle-background').removeClass('light').addClass('dark');
+                        } else {
+                            $('.toggle-background').removeClass('dark').addClass('light');
+                        }
+
+                        // Add your theme change logic here
+                        console.log('Theme changed to:', theme);
+                    });
+                });
+            </script>
+
+            <%--Build Warehouse Hierarchy--%>
+
+            <script>
+                $(document).ready(function () {
+
+                    let hierarchyMode = 'build'; // default
+                    const $parentMenu = $('.menu-item.has-children');
+                    const popupSelector = '.isc-build-hierarchy-popup';
+
+                    function applyHierarchyMode() {
+                        $parentMenu
+                            .removeClass('hierarchy-build hierarchy-manage')
+                            .addClass('hierarchy-' + hierarchyMode);
+                    }
+
+                    applyHierarchyMode();
+
+                    function updateNumbering() {
+                        let counter = 1;
+                        $('.level-row.isc-bwh-row').each(function () {
+                            const $checkbox = $(this).find('input[type="checkbox"]');
+                            const $levelNum = $(this).find('.level-num div');
+
+                            if ($checkbox.is(':checked')) {
+                                $levelNum.text(counter).removeClass('hidden');
+                                counter++;
+                            } else {
+                                $levelNum.addClass('hidden');
+                            }
+                        });
+                    }
+
+                    $(document).on('change', '.level-row input[type="checkbox"]', updateNumbering);
+
+                    /* BUILD → OPEN POPUP */
+                    $(document).on('click', '.build-hierarchy', function (e) {
+                        e.preventDefault();
+                        $(popupSelector).addClass('is-visible');
+                        $('#hierarchyActive').prop('disabled', false).prop('checked', false);
+                    });
+
+                    /* MANAGE → OPEN POPUP */
+                    $(document).on('click', '.manage-hierarchy', function (e) {
+                        e.preventDefault();
+                        $(popupSelector).addClass('is-visible');
+                        $('#hierarchyActive').prop('disabled', false).prop('checked', true);
+
+                    });
+
+                    /* SAVE BUTTON → redirect and store menu state */
+                    $(document).on('click', '.isc-bwh-savebtn', function () {
+
+                        hierarchyMode = $('#hierarchyActive').is(':checked') ? 'manage' : 'build';
+
+                        // store hierarchyMode in sessionStorage to restore after redirect
+                        sessionStorage.setItem('hierarchyMode', hierarchyMode);
+
+                        // Close popup
+                        $(popupSelector).removeClass('is-visible');
+
+                        // Update menu show/hide before redirect
+                        if (hierarchyMode === 'manage') {
+                            $('.build-hierarchy').hide();
+                            $('.manage-hierarchy').addClass("display-block");
+                        } else {
+                            $('.manage-hierarchy').hide();
+                            $('.build-hierarchy').addClass("display-block");
+                        }
+
+                        applyHierarchyMode();
+
+                        if ($('#hierarchyActive').is(':checked')) {
+                            window.location.href = 'MWHZone.aspx';   // Manage (Enabled)
+                        } else {
+                            window.location.href = 'ZoneList.aspx';  // Build / Disabled
+                        }
+                    });
+
+
+                    /* CLOSE / CANCEL / OVERLAY */
+                    $(document).on(
+                        'click',
+                        '.isc-build-hierarchy-popup .modal-toggle3, \
+         .isc-build-hierarchy-popup .modal-overlay, \
+         .isc-popup-btn-s1',
+                        function () {
+                            $(popupSelector).removeClass('is-visible');
+                        }
+                    );
+
+                    /* Restore menu state on page load (after redirect) */
+                    const savedMode = sessionStorage.getItem('hierarchyMode');
+                    if (savedMode) {
+                        hierarchyMode = savedMode;
+
+                        if (hierarchyMode === 'manage') {
+                            $('.build-hierarchy').hide();
+                            $('.manage-hierarchy').addClass("display-block");
+                        } else {
+                            $('.manage-hierarchy').hide();
+                            $('.build-hierarchy').addClass("display-block");
+                        }
+
+                        applyHierarchyMode();
+
+                        // clear sessionStorage
+                        sessionStorage.removeItem('hierarchyMode');
+                    }
+
+                    updateNumbering();
+                });
+
+            </script>
+
+
+            <%--Toggle active and unaactive--%>
+
+            <script>
+
+                $(document).ready(function () {
+                    // Hide by default
+                    $('.isc-default-hide').hide();
+
+                    // Toggle checkbox change
+                    $('.isc-screen-row input[type="checkbox"]').change(function () {
+                        if ($(this).is(':checked')) {
+                            $('.isc-default-hide').show();
+                            $('.modal-toggle3').first().hide();
+                        } else {
+                            $('.isc-default-hide').hide();
+                            $('.modal-toggle3').first().show();
+                        }
+                    });
+
+                    // Save button click - close popup
+                    $('button:contains("Save")').click(function () {
+                        $('.modal-content').hide();
+                    });
+                });
+
+            </script>
+
+            <%-- nave menu active class--%>
+
+            <script>
+                $(document).ready(function () {
+                    $('.menu li .menu-link').click(function (event) {
+                        $('.menu li .menu-link').removeClass('activemenu');
+                        $(this).addClass('activemenu');
+                    });
+                });
+
+                $(document).ready(function () {
+                    const currentPage = window.location.pathname.split('/').pop();
+
+                    $('.submenu a').each(function () {
+                        if ($(this).attr('href') === currentPage) {
+                            $(this).find('.menu-link').addClass('active');
+                        }
+                    });
+                });
+
+            </script>
+
+            <%-- Create Warehouse selector hide and show--%>
+
+            <script>
+                $(document).ready(function () {
+
+                    $('.select2').select2({ width: '100%' });
+
+                    const hideAll = () => {
+                        $('#warehouseSection > div').hide();
+                    };
+
+                    hideAll();
+
+                    $('#warehouseType').on('change', function () {
+
+                        hideAll();
+
+                        const v = $(this).val();
+
+                        if (v === 'MCW') $('#mcwWrapper').slideDown();
+                        if (v === 'DED') $('#dedWrapper').slideDown();
+                        if (v === 'DC') $('#dcWrapper').slideDown();
+                        if (v === 'FC') $('#fcWrapper').slideDown();
+                        if (v === 'RTL') $('#rtlWrapper').slideDown();
+                    });
+
+                    $('#mcwClient').on('change', () => $('#mcwService').slideDown());
+                    $('#dedClient').on('change', () => $('#dedService').slideDown());
+                    $('#dcClient').on('change', () => $('#dcService').slideDown());
+                    $('#fcClient').on('change', () => $('#fcService').slideDown());
+                    $('#rtlClient').on('change', () => $('#rtlService').slideDown());
+
+                });
+            </script>
+
+            <%-- select2 floating single selector label--%>
+
+            <script>
+                $(document).ready(function () {
+
+                    /* =========================
+                       SELECT2 (UNCHANGED)
+                    ========================== */
+                    $('.select2')
+                        .on('select2:open', function () {
+                            $(this).closest('.floating-select2').addClass('active');
+                        })
+                        .on('select2:close', function () {
+                            const $p = $(this).closest('.floating-select2');
+                            $(this).val() ? $p.addClass('active') : $p.removeClass('active');
+                        })
+                        .on('select2:select', function () {
+                            $(this).closest('.floating-select2').addClass('value-selected');
+                        });
+
+                    /* =========================
+                       TIME RANGE (NEW FIX)
+                    ========================== */
+                    const $timeWrap = $('.time-select2');
+                    const $timeInput = $('#timeRange');
+
+                    // When opened
+                    $timeInput.on('click', function () {
+                        $timeWrap.addClass('active');
+                    });
+
+                    // When value updated
+                    $('.time-dropdown select').on('change', function () {
+                        if ($timeInput.val()) {
+                            $timeWrap.addClass('value-selected active');
+                        }
+                    });
+
+                    // Close dropdown click outside
+                    $(document).on('click', function () {
+                        if (!$timeInput.val()) {
+                            $timeWrap.removeClass('active value-selected');
+                        }
+                    });
+
+                });
+            </script>
+
+            <%-- select2 floating multi selector label--%>
+
+            <script>
+                $(document).ready(function () {
+
+                    $('.fselect').fSelect();
+
+                    function updateLabel($select) {
+                        const $fsWrap = $select.closest('.fs-wrap');
+                        const $parent = $fsWrap.closest('.floating-fselect');
+                        const $label = $fsWrap.find('.fs-label');
+
+                        const $selected = $fsWrap.find('.fs-option.selected');
+                        const count = $selected.length;
+
+                        // remove old tooltip
+                        $fsWrap.find('.fs-tooltip').remove();
+
+                        /* 🔴 No selection */
+                        if (count === 0) {
+                            $parent.removeClass('value-select has-value');
+                            $label.html($select.attr('default-text') || 'Select');
+                            return;
+                        }
+
+                        /* ✅ Has selection */
+                        $parent.addClass('value-select has-value');
+
+                        const firstText = $selected.first().text();
+
+                        /* ✅ Single */
+                        if (count === 1) {
+                            $label.html(`<span class="fs-text">${firstText}</span>`);
+                            return;
+                        }
+
+                        /* ✅ Multiple */
+                        const badgeCount = count - 1;
+
+                        $label.html(`
+                        <span class="fs-text">${firstText}</span>
+                        <span class="fs-count">+${badgeCount}</span>
+                                `);
+
+                        const tooltipText = $selected.slice(1).map(function () {
+                            return $(this).text();
+                        }).get().join(', ');
+
+                        const $tooltip = $(`<div class="fs-tooltip">${tooltipText}</div>`);
+                        $label.after($tooltip);
+
+                        const textWidth = $label.find('.fs-text').outerWidth(true);
+                        $tooltip.css({ left: textWidth + 8 + 'px' });
+                    }
+
+                    /* ===============================
+                       FOCUS / ACTIVE STATE
+                       =============================== */
+                    $(document).on('click', '.fs-label', function () {
+                        $(this).closest('.floating-fselect').addClass('active');
+                    });
+
+                    $(document).on('click', function (e) {
+                        $('.floating-fselect').each(function () {
+                            if (!$(this).is(e.target) && $(this).has(e.target).length === 0) {
+                                $(this).removeClass('active');
+                            }
+                        });
+                    });
+
+                    /* ===============================
+                       🔥 CHANGE EVENT (KEY FIX)
+                       =============================== */
+                    $(document).on('change', '.fselect', function () {
+                        updateLabel($(this));
+                    });
+
+                    /* Initial sync */
+                    $('.fselect').each(function () {
+                        updateLabel($(this));
+                    });
+
+                });
+            </script>
+
+            <%-- image upload--%>
+
+            <script>
+                $(document).ready(function () {
+
+                    const $dropArea = $("#dropArea");
+                    const $fileInput = $("#fileInput");
+                    const $fileName = $("#fileName");
+                    const $selectedFile = $("#selectedFile");
+                    const $unsupportedFile = $("#unsupportedFile");
+
+                    /* ---------------------------
+                       Prevent default browser drag
+                    ---------------------------- */
+                    $dropArea.on("dragenter dragover dragleave drop", function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    });
+
+                    /* ---------------------------
+                           Drag behavior (FINAL)
+                        ---------------------------- */
+                    $dropArea.on("dragover", function (e) {
+                        e.preventDefault();
+                        $(this).addClass("drag-active");
+                    });
+
+                    $dropArea.on("drop", function (e) {
+                        e.preventDefault();
+                        $(this).removeClass("drag-active");
+
+                        const file = e.originalEvent.dataTransfer.files[0];
+                        handleFile(file);
+                    });
+
+                    /* ---------------------------
+                       Drop file
+                    ---------------------------- */
+                    $dropArea.on("drop", function (e) {
+                        const file = e.originalEvent.dataTransfer.files[0];
+                        handleFile(file);
+                    });
+
+                    /* ---------------------------
+                       Click upload
+                    ---------------------------- */
+                    $fileInput.on("change", function () {
+                        handleFile(this.files[0]);
+                    });
+
+                    /* ---------------------------
+                       File handler
+                    ---------------------------- */
+                    function handleFile(file) {
+                        if (!file) return;
+
+                        // Reset cards
+                        $selectedFile.hide();
+                        $unsupportedFile.hide();
+                        $fileName.text("");
+
+                        // ❌ Unsupported type
+                        if (!file.type.startsWith("image/")) {
+                            $unsupportedFile.fadeIn();
+                            return;
+                        }
+
+                        // ❌ Size validation
+                        if (file.size > 15 * 1024 * 1024) {
+                            alert("File size must be under 15 MB");
+                            return;
+                        }
+
+                        // ✅ Valid image
+                        $fileName.text("Selected File: " + file.name);
+
+                        $("#selectedFileName").text(file.name);
+                        $("#selectedFileSize").text(
+                            (file.size / (1024 * 1024)).toFixed(2) + " MB"
+                        );
+
+                        $("#fileIcon")
+                            .text("IMG")
+                            .css("background", "#2ed573");
+
+                        $selectedFile.fadeIn();
+                    }
+
+                    /* ---------------------------
+                       Remove valid file
+                    ---------------------------- */
+                    $("#removeFile").on("click", function () {
+                        $fileInput.val("");
+                        $fileName.text("");
+                        $selectedFile.fadeOut();
+                    });
+
+                    /* ---------------------------
+                       Remove unsupported file
+                    ---------------------------- */
+                    $("#removeUnsupported").on("click", function () {
+                        $fileInput.val("");
+                        $unsupportedFile.fadeOut();
+                    });
+
+                });
+            </script>
+
+            <%--  File Upload--%>
+
+            <script>
+                $(document).ready(function () {
+
+                    const $dropArea = $('#attachDropArea');
+                    const $fileInput = $('#attachFileInput');
+                    const $selectedFile = $('#attachSelectedFile');
+                    const $unsupportedFile = $('#unsupportedFile');
+
+                    /* PREVENT BROWSER DEFAULT DROP */
+                    $(document).on('dragover drop', function (e) {
+                        e.preventDefault();
+                    });
+
+                    /* UPLOAD BUTTON */
+                    $('#attachUploadBtn').on('click', function () {
+                        $fileInput[0].click(); // IMPORTANT
+                    });
+
+                    /* FILE SELECT */
+                    $fileInput.on('change', function () {
+                        if (!this.files.length) return;
+                        handleFile(this.files[0]);
+                    });
+
+                    /* DRAG */
+                    $dropArea.on('dragenter dragover', function (e) {
+                        e.preventDefault();
+                        $dropArea.addClass('drag-active');
+                    });
+
+                    $dropArea.on('dragleave drop', function (e) {
+                        e.preventDefault();
+                        $dropArea.removeClass('drag-active');
+                    });
+
+                    /* DROP */
+                    $dropArea.on('drop', function (e) {
+                        const files = e.originalEvent.dataTransfer.files;
+                        if (files.length) handleFile(files[0]);
+                    });
+
+                    function handleFile(file) {
+
+                        const allowed = /\.(pdf|doc|docx|xls|xlsx)$/i;
+
+                        // RESET UI ONLY
+                        $selectedFile.hide();
+                        $unsupportedFile.hide();
+
+                        /* ❌ UNSUPPORTED */
+                        if (!allowed.test(file.name)) {
+                            $unsupportedFile.fadeIn();
+                            return;
+                        }
+
+                        /* ❌ SIZE */
+                        if (file.size > 15 * 1024 * 1024) {
+                            alert('File size must be under 15 MB');
+                            return;
+                        }
+
+                        /* ICON */
+                        let icon = 'FILE', bg = '#555';
+
+                        if (/\.pdf$/i.test(file.name)) {
+                            icon = 'PDF'; bg = '#ff4757';
+                        } else if (/\.doc/i.test(file.name)) {
+                            icon = 'DOC'; bg = '#1e90ff';
+                        } else if (/\.xls/i.test(file.name)) {
+                            icon = 'XLS'; bg = '#2ed573';
+                        }
+
+                        $('#attachFileIcon').text(icon).css('background', bg);
+                        $('#attachFileName').text(file.name);
+                        $('#attachFileSize').text(
+                            (file.size / (1024 * 1024)).toFixed(2) + ' MB | Uploading: 23%'
+                        );
+
+                        $selectedFile.fadeIn();
+                    }
+
+                    /* REMOVE SUPPORTED */
+                    $(document).on('click', '#attachRemoveFile', function () {
+                        $fileInput.val('');
+                        $selectedFile.fadeOut();
+                    });
+
+                    /* REMOVE UNSUPPORTED */
+                    $(document).on('click', '#removeUnsupported', function () {
+                        $fileInput.val('');
+                        $unsupportedFile.fadeOut();
+                    });
+
+                });
+            </script>
+
+            <%--Time range --%>
+
+            <script>
+                $(document).ready(function () {
+
+                    /* FILL OPTIONS */
+                    for (let i = 1; i <= 12; i++) {
+                        const h = String(i).padStart(2, '0');
+                        $('.from-hour, .to-hour').append(`<option>${h}</option>`);
+                    }
+                    for (let i = 0; i < 60; i += 5) {
+                        const m = String(i).padStart(2, '0');
+                        $('.from-minute, .to-minute').append(`<option>${m}</option>`);
+                    }
+
+                    /* OPEN DROPDOWN */
+                    $('#timeRange').on('click', function (e) {
+                        e.stopPropagation();
+                        $('.time-dropdown').toggle();
+                    });
+
+                    /* KEEP OPEN */
+                    $('.time-dropdown').on('click', function (e) {
+                        e.stopPropagation();
+                    });
+
+                    /* UPDATE VALUE */
+                    $('.time-dropdown select').on('change', function () {
+                        const from =
+                            $('.from-hour').val() + ':' +
+                            $('.from-minute').val() + ' ' +
+                            $('.from-ampm').val();
+
+                        const to =
+                            $('.to-hour').val() + ':' +
+                            $('.to-minute').val() + ' ' +
+                            $('.to-ampm').val();
+
+                        $('#timeRange').val(from + ' – ' + to);
+                    });
+
+                    /* CLOSE ON OUTSIDE CLICK */
+                    $(document).on('click', function () {
+                        $('.time-dropdown').hide();
+                    });
+                });
+            </script>
+
+            <%--input data clear --%>
+
+            <script>
+                $(document).ready(function () {
+
+                    const clearSvg = `
+        <span class="clear-input" role="button">
+            <svg viewBox="0 0 24 24" width="16" height="16"
+                 fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 6.41 17.59 5 12 10.59 6.41 5
+                         5 6.41 10.59 12 5 17.59
+                         6.41 19 12 13.41 17.59 19
+                         19 17.59 13.41 12z"></path>
+            </svg>
+        </span>
+    `;
+
+                    function updateState($input) {
+                        const $parent = $input.closest('.isc-input-clear-wrap');
+                        const hasValue = $.trim($input.val()) !== '';
+
+                        if (hasValue) {
+                            // $parent.removeClass('select').addClass('value-entered');
+
+                            if (!$parent.find('.clear-input').length) {
+                                $input.after(clearSvg);
+                            }
+                        } else {
+                            $parent.removeClass('value-entered').addClass('select');
+                            $parent.find('.clear-input').remove();
+                        }
+                    }
+
+                    /* Initial */
+                    $('.has-clear').each(function () {
+                        updateState($(this));
+                    });
+
+                    /* Click OR typing → select */
+                    $(document).on('focus input', '.has-clear', function () {
+                        $(this).closest('.isc-input-clear-wrap').addClass('select');
+                        updateState($(this));
+                    });
+
+                    /* Clear icon click */
+                    $(document).on('click', '.clear-input', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        const $parent = $(this).closest('.isc-input-clear-wrap');
+                        const $input = $parent.find('.has-clear');
+
+                        $input.val('');
+                        $parent.removeClass('value-entered').addClass('select');
+                        $(this).remove();
+                    });
+
+                });
+            </script>
+
+            <script>
+                $(document).ready(function () {
+
+                    /* ================================
+                       SVG CLEAR ICON TEMPLATE
+                    ================================= */
+                    const clearSvg = `
+        <svg viewBox="0 0 24 24" width="16" height="16"
+             fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path fill="none" d="M0 0h24v24H0z"></path>
+            <path d="M19 6.41 17.59 5 12 10.59 6.41 5
+                     5 6.41 10.59 12 5 17.59
+                     6.41 19 12 13.41 17.59 19
+                     19 17.59 13.41 12z"></path>
+        </svg>
+    `;
+
+                    /* ================================
+                       INITIALIZE SELECT2 (SAFE)
+                    ================================= */
+                    if (!$('.select2').hasClass('select2-hidden-accessible')) {
+                        $('.select2').select2({
+                            placeholder: function () {
+                                return $(this).attr('default-text') || 'Select an option';
+                            },
+                            allowClear: false
+                        });
+                    }
+
+                    /* ================================
+                       HANDLE EACH SELECT2 DROPDOWN
+                    ================================= */
+                    $('.floating-select2').each(function () {
+
+                        const $container = $(this);
+                        const $select = $container.find('.select2');
+                        let $clearIcon = $container.find('.isc-selector-clear-icon');
+
+                        /* 🔹 Add SVG clear icon if not exist */
+                        if (!$clearIcon.length) {
+                            $clearIcon = $('<span class="isc-selector-clear-icon" role="button" tabindex="0"></span>');
+                            $container.append($clearIcon);
+                        }
+
+                        $clearIcon.empty().append(clearSvg);
+
+                        /* 🔹 Show / hide clear icon and toggle parent class */
+                        function updateClearIcon() {
+                            const value = $select.val();
+                            if (value && value.length > 0) {
+                                $clearIcon.addClass('show');
+                                $container.addClass('value-selected'); // ✅ Add class when value selected
+                            } else {
+                                $clearIcon.removeClass('show');
+                                $container.removeClass('value-selected'); // ✅ Remove class when value cleared
+                            }
+                        }
+
+                        /* 🔹 Select2 events */
+                        $select.on('select2:select select2:unselect change', function () {
+                            updateClearIcon();
+                        });
+
+                        /* 🔹 Clear on SVG click */
+                        $clearIcon.on('click', function (e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+
+                            $select.val(null).trigger('change'); // clear value
+                            updateClearIcon(); // remove parent class & hide icon
+
+                            return false;
+                        });
+
+                        /* 🔹 Manual clearing (typing or backspace) */
+                        $select.on('input', function () {
+                            updateClearIcon(); // remove parent class if input cleared manually
+                        });
+
+                        /* 🔹 Keyboard support for SVG icon */
+                        $clearIcon.on('keydown', function (e) {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                $(this).click();
+                                e.preventDefault();
+                            }
+                        });
+
+                        /* 🔹 Initial state */
+                        updateClearIcon();
+                    });
+
+                });
+            </script>
+
+            <%--filter js --%>
+
+ <script>
+     $(function () {
+
+         const $section = $(".isc-filter-sec");
+         const $selects = $section.find(".fselect");
+
+         const $bar = $section.find(".applied-filter-bar");
+         const $text = $section.find(".applied-text");
+
+         const $icons = $(".global-filter-icons");
+         const $filterIcon = $icons.find(".filter-icon");
+         const $clearAll = $icons.find(".clear-all-icon");
+         const $down = $icons.find(".filter-down-arrow");
+         const $up = $icons.find(".filter-up-arrow");
+         const $clearFilter = $section.find(".clear-filter");
+
+         /* =========================
+            INITIAL STATE
+         ========================= */
+         hideAll();
+
+         function hideAll() {
+             $bar.hide();
+             $filterIcon.hide();
+             $clearAll.hide();
+             $clearFilter.hide();
+             $down.hide();
+             $up.hide();
+         }
+
+         /* =========================
+            HELPERS
+         ========================= */
+         function getValidSelected($sel) {
+             return $sel.find("option:selected").filter(function () {
+                 const t = $(this).text().toLowerCase();
+                 return $(this).val() && !["all", "check all", "select all"].includes(t);
+             });
+         }
+
+         /* =========================
+            TOP LABEL (COUNT + CLEAR)
+         ========================= */
+         function updateTopLabels() {
+             $selects.each(function () {
+                 const $sel = $(this);
+                 const base = ($sel.attr("default-text") || "").trim();
+                 const count = getValidSelected($sel).length;
+
+                 const $wrap = $sel.closest(".floating-fselect");
+                 const $label = $wrap.find(".fs-label");
+
+                 if (!count) {
+                     $wrap.removeClass("value-select has-value");
+                     $label.text(base);
+                     return;
+                 }
+
+                 $wrap.addClass("value-select has-value");
+
+                 $label.html(`
+                <span class="fs-text">(${count}) ${base}</span>
+                <span class="fs-clear" title="Clear">×</span>
+            `);
+             });
+         }
+
+         /* =========================
+            APPLIED FILTER BAR
+         ========================= */
+         function updateAppliedBar() {
+             let blocks = [];
+
+             $selects.each(function () {
+                 const $sel = $(this);
+                 const label = $sel.attr("default-text") || "Filter";
+                 const values = getValidSelected($sel).map(function () {
+                     return $(this).text();
+                 }).get();
+
+                 if (!values.length) return;
+
+                 let html = `
+                <span class="af-type">${label}:</span>
+                <span class="af-value">${values.slice(0, 2).join(", ")}</span>
+            `;
+
+                 if (values.length > 2) {
+                     html += `<span class="applied-more" title="${values.slice(2).join(", ")}">+${values.length - 2}</span>`;
+                 }
+
+                 blocks.push(html);
+             });
+
+             if (!blocks.length) {
+                 hideAll();
+                 return;
+             }
+
+             $text.html(`<span class="af-title">Applied filters:</span> ${blocks.join(" | ")}`);
+             $bar.css("display", "flex");
+             $filterIcon.show();
+             $clearAll.show();
+             $clearFilter.show();
+             if (!$up.is(":visible")) $down.show();
+         }
+
+         function refreshUI() {
+             updateTopLabels();
+             updateAppliedBar();
+         }
+
+         /* =========================
+            EVENTS
+         ========================= */
+         $selects.on("change", function () {
+             setTimeout(refreshUI, 10);
+         });
+
+         /* 🔥 PER FILTER CLEAR (×) */
+         $section.on("click", ".fs-clear", function (e) {
+             e.stopPropagation();
+
+             const $wrap = $(this).closest(".floating-fselect");
+             const $select = $wrap.find("select");
+
+             $select.val([]);
+             $select.fSelect?.("reload");
+
+             // REMOVE VISUAL STATE
+             $wrap.removeClass("value-select has-value");
+             $wrap.find(".fs-label").text($select.attr("default-text"));
+
+             refreshUI();
+         });
+
+         /* 🔥 GLOBAL CLEAR */
+         $clearAll.on("click", function (e) {
+             e.stopPropagation();
+
+             $selects.each(function () {
+                 $(this).val([]);
+                 $(this).fSelect?.("reload");
+
+                 $(this)
+                     .closest(".floating-fselect")
+                     .removeClass("value-select has-value")
+                     .find(".fs-label")
+                     .text($(this).attr("default-text"));
+             });
+
+             hideAll();
+         });
+
+         /* SHOW / HIDE APPLIED BAR */
+         $filterIcon.on("click", function () {
+             $bar.toggle();
+             $bar.is(":visible")
+                 ? ($down.hide(), $up.show())
+                 : ($up.hide(), $down.show());
+         });
+
+         $down.on("click", function () {
+             $bar.hide();
+             $down.hide();
+             $up.show();
+         });
+
+         $up.on("click", function () {
+             $bar.show();
+             $up.hide();
+             $down.show();
+         });
+
+         $clearFilter.on("click", function (e) {
+             e.stopPropagation();
+             $bar.hide();
+             $down.show();
+             $up.hide();
+         });
+
+     });
+ </script>
+
+            <%--multi selector close icon function --%>
+
+            <script>
+                $(document).ready(function () {
+
+                    setTimeout(function () {
+
+                        $('.floating-fselect').each(function () {
+                            const $container = $(this);
+                            const $select = $container.find('.fselect');
+
+                            if (!$select.length) return;
+
+                            // Remove any old clear icon
+                            $container.find('.isc-fselect-clear, .isc-selector-clear-icon').remove();
+
+                            // Add the SVG clear icon
+                            const $clearIcon = $(`
+                <span class="isc-selector-clear-icon show" role="button" tabindex="0" title="Clear selection" style="display: none;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="none" d="M0 0h24v24H0z"></path>
+                        <path d="M19 6.41 17.59 5 12 10.59 6.41 5
+                                 5 6.41 10.59 12 5 17.59
+                                 6.41 19 12 13.41 17.59 19
+                                 19 17.59 13.41 12z"></path>
+                    </svg>
+                </span>
+            `);
+                            $container.append($clearIcon);
+
+                            // Function to update has-selection class & show/hide clear icon
+                            const updateSelectionState = () => {
+                                const selectedCount = ($select.val() || []).length;
+                                $container.toggleClass('has-selection', selectedCount > 0);
+                                $clearIcon.toggle(selectedCount > 0); // show only if selected
+                            };
+
+                            // Update on select / checkbox change
+                            $select.on('change', updateSelectionState);
+                            $container.on('change', 'input[type="checkbox"]', updateSelectionState);
+
+                            // Clear icon click
+                            $clearIcon.on('click', function (e) {
+                                e.preventDefault();
+
+                                // Uncheck all checkboxes
+                                $container.find('a:contains("Uncheck all"), .uncheck-all').trigger('click');
+                                $container.find('input[type="checkbox"]').prop('checked', false);
+
+                                // Clear select
+                                $select.val([]).find('option').prop('selected', false);
+
+                                // Reload fSelect if needed
+                                if ($.isFunction($select.fSelect)) $select.fSelect('reload');
+
+                                // Trigger change
+                                $select.trigger('change');
+                            });
+
+                            // Initial state
+                            updateSelectionState();
+                        });
+
+                    }, 500);
+
+                });
+            </script>
+
+            <%-- empty page script--%>
+
+            <script>
+                $(function () {
+
+                    const path = location.pathname.toLowerCase();
+
+                    const $zoneTable = $('.isc-mwh-zone-table-sec, .isc-mwh-aisle-table-sec');
+                    const $zoneMenu = $('.isc-zoneabc-submenu');
+                    const $aisleMenus = $('.isc-Aisle-submenu');
+
+                    /* RESET */
+                    $('.menu-item').removeClass('zone-open aisle-open');
+                    $zoneMenu.hide();
+                    $aisleMenus.hide();
+
+                    /* MANAGE MODE ONLY */
+                    if (sessionStorage.getItem('hierarchyMode') !== 'manage') return;
+
+                    /* ZONE PAGE → show Zone list */
+                    if (path.includes('zone') && $zoneTable.is(':visible')) {
+                        $('.Manage-Warehouse-Hierarchy-menu')
+                            .closest('.menu-item')
+                            .addClass('zone-open');
+
+                        $zoneMenu.show();
+                    }
+
+                    /* ZONE A PAGE → show Aisle ONLY when table exists */
+                    if (path.includes('zonea') && $zoneTable.is(':visible')) {
+
+                        const $zoneItem = $('.zone-link.active').closest('.menu-item');
+
+                        if ($zoneItem.length) {
+                            $zoneItem
+                                .addClass('zone-open aisle-open')  // 🔑 THIS IS THE KEY
+                                .children('.isc-Aisle-submenu')
+                                .show();
+                        }
+                    }
+                });
+            </script>
+
+            <%-- --%>
+
+            <script>
+                $(document).on('click', '.isc-mww-zone-create-btn', function (e) {
+                    e.preventDefault(); // ⛔ stop anchor default
+
+                    /* 1️⃣ Close popup */
+                    $('.isc-popup-save-btnclose').removeClass('is-visible');
+
+                    /* 2️⃣ Hide empty page */
+                    $('.isc-emptypage-screen').hide();
+
+                    /* 3️⃣ Show zone table */
+                    $('.isc-mwh-zone-table-sec').show();
+
+                    /* 4️⃣ Ensure Manage Hierarchy is active */
+                    sessionStorage.setItem('hierarchyMode', 'manage');
+
+                    /* 5️⃣ Open Zone submenu */
+                    $('.isc-zoneabc-submenu').slideDown(200);
+
+                    /* 6️⃣ DO NOT auto open aisle here */
+                    $('.isc-Aisle-submenu').hide();
+                });
+            </script>
+
+            <%--Zone A menu click menu not close--%>
+
+            <script>
+                $(function () {
+
+                    /* Run only in Manage mode */
+                    if (sessionStorage.getItem('hierarchyMode') !== 'manage') return;
+
+                    /* Show Manage hierarchy only */
+                    $('.build-hierarchy').hide();
+                    $('.manage-hierarchy').show();
+
+                    /* Open main Manage menu */
+                    const $manageItem = $('.Manage-Warehouse-Hierarchy-menu')
+                        .closest('li.menu-item')
+                        .addClass('open');
+
+                    const path = location.pathname.toLowerCase();
+
+                    const $zoneSubmenu = $('.isc-zoneabc-submenu');
+                    const $aisleSubmenu = $('.isc-Aisle-submenu');
+
+                    /* ---------- ZONE PAGE ---------- */
+                    if (path.includes('zone')) {
+                        $zoneSubmenu.show()
+                            .closest('li.menu-item')
+                            .addClass('open');
+                    }
+
+                    /* ---------- AISLE PAGE ---------- */
+                    if (path.includes('aisle')) {
+                        $zoneSubmenu.show()
+                            .closest('li.menu-item')
+                            .addClass('open');
+
+                        $aisleSubmenu.show()
+                            .closest('li.menu-item')
+                            .addClass('open');
+                    }
+
+                    /* ---------- ACTIVE LINK ---------- */
+                    $('a').each(function () {
+                        const href = $(this).attr('href');
+                        if (href && path.includes(href.toLowerCase())) {
+                            $(this).addClass('active')
+                                .closest('li.menu-item')
+                                .addClass('open');
+                        }
+                    });
+
+                });
+
+                /* Save hierarchy mode */
+                $(document).on('click', '.zone-link, .isc-Aisle-submenu a', function () {
+                    sessionStorage.setItem('hierarchyMode', 'manage');
+                });
+            </script>
+
+            <%-- Zone A click Aisle submenu add class--%>
+
+            <script>
+                $(function () {
+
+                    const $aisleSubmenu = $('.isc-Aisle-submenu');
+                    const $aisleTable = $('.isc-mwh-aisle-table-sec');
+                    const $emptyPage = $('.isc-emptypage-screen');
+
+                    function updateAisleMenu() {
+                        const show =
+                            $aisleTable.is(':visible') &&
+                            !$emptyPage.is(':visible');
+
+                        $aisleSubmenu.toggleClass('show-submenu', show);
+                    }
+
+                    /* Initial check */
+                    updateAisleMenu();
+
+                    /* Re-check after any UI action */
+                    $(document).on('click ajaxComplete', updateAisleMenu);
+
+                });
+            </script>
+
+            <%-- Zone Aisle class--%>
+
+          
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>
+
